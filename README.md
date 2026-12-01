@@ -15,22 +15,24 @@ Projet en langage C (Code::Blocks) combinant les mécaniques classiques du **Sna
 
 ## 👥 Répartition des tâches
 
-### 1. Titouan — Grille et démarrage d’une partie
-**Fichiers principaux :** `grille.c`, `grille.h`, coordination de `structures.h`
+### 1. Titouan — Grille, démarrage d’une partie et renfort sur le moteur de jeu
+**Fichiers principaux :** `grille.c`, `grille.h`, coordination de `structures.h`  
+**Contributions secondaires :** `jeu.c`, `jeu.h`, `serpent.c`, `serpent.h`
 
 - [ ] Vérifier que la taille choisie reste comprise entre `5 × 5` et `10 × 10` (`10 × 10` par défaut).
 - [ ] Initialiser la grille vide.
 - [ ] Placer le serpent au début d’une partie.
 - [ ] Générer des tuiles aléatoires de valeurs `2, 4, 8, …, 512`, sans chevaucher le serpent ni une autre tuile.
 - [ ] Vérifier que la génération s’arrête proprement si le plateau est plein ou atteint sa limite de tuiles.
+- [ ] Aider à l'implémentation et à la mise au point de certaines fonctions et logiques dans `jeu.c`/`jeu.h` et `serpent.c`/`serpent.h`.
 - [ ] Tester les tailles minimale (`5 × 5`) et maximale (`10 × 10`), ainsi que l’initialisation d’une nouvelle partie.
 
-> 🤝 **Coordination (avec Ulysse) :** Définir les fonctions de grille appelées lors des déplacements et des détections de collisions.
+> 🤝 **Coordination (avec Ulysse) :** Définir les fonctions de grille appelées lors des déplacements et des détections de collisions, et co-développer certaines fonctions de `jeu.c`/`jeu.h` et `serpent.c`/`serpent.h`.
 
 ---
 
 ### 2. Ulysse — Serpent et règles du jeu
-**Fichiers principaux :** `serpent.c`, `serpent.h`, `jeu.c`, `jeu.h`
+**Fichiers principaux :** `serpent.c`, `serpent.h`, `jeu.c`, `jeu.h` *(avec l'aide de Titouan sur certaines fonctions)*
 
 - [ ] Calculer la prochaine position selon la direction.
 - [ ] Empêcher le demi-tour direct vers le cou.
@@ -42,7 +44,7 @@ Projet en langage C (Code::Blocks) combinant les mécaniques classiques du **Sna
 - [ ] Détecter la victoire (`2048`), les défaites et l’absence de déplacements possibles.
 - [ ] Tester séparément les déplacements, les collisions et les fusions.
 
-> 🤝 **Coordination (avec Adam) :** Valider les codes de direction et les actions clavier transmises au moteur de jeu.
+> 🤝 **Coordination (avec Adam et Titouan) :** Valider les codes de direction et les actions clavier transmises au moteur de jeu, et finaliser les fonctions de `jeu.c`/`serpent.c` avec Titouan.
 
 ---
 
@@ -81,7 +83,7 @@ Projet en langage C (Code::Blocks) combinant les mécaniques classiques du **Sna
 
 1. **Toute l’équipe :** Valider `structures.h` et compiler le projet de départ.
 2. **Titouan (P1) :** Initialisation et génération de la grille.
-3. **Ulysse (P2) :** Déplacements, collisions et fusions.
+3. **Ulysse (P2) & Titouan :** Déplacements, collisions et fusions (`serpent.c`/`.h` et `jeu.c`/`.h`).
 4. **Adam (P3) :** Liaison clavier et affichage aux fonctions du jeu.
 5. **Yassine (P4) :** Liaison chargement/sauvegarde et tests de bout en bout.
 6. **Toute l’équipe :** Compilation complète finale et validation avant rendu.
