@@ -5,8 +5,10 @@
 
 typedef enum
 {
-
-    choix_quitter,
+    choix_jouer,
+    choix_charger,
+    choix_regles,
+    choix_quitter
 } ChoixMenu ;
 
 void affichermenu(int selection);
