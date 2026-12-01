@@ -4,7 +4,6 @@
 
 int main(void)
 {
-<<<<<<< HEAD
     int choix;
     do
     {
@@ -35,9 +34,6 @@ int main(void)
     }
     while (choix != choix_quitter);
 
-=======
-    afficherRegles();
->>>>>>> 447338af9ae5350dd351e1911cf8ee923c1cc00b
 
     return 0;
 }
