@@ -95,7 +95,7 @@ int placerUneTuileAleatoire(Partie *p)
 {
     int nbVides = compterCasesVides(p);
     int choixCase;
-    int indexCourant = 0;
+    int i = 0;
     int lig;
     int col;
 
@@ -107,13 +107,12 @@ int placerUneTuileAleatoire(Partie *p)
 
     for (lig = 0; lig < p->taille; lig++) {
         for (col = 0; col < p->taille; col++) {
-            if (p->grille[lig][col] == 0 &&
-                indiceSegmentSurCase(&p->serpent, lig, col) == -1) {
-                if (indexCourant == choixCase) {
+            if (p->grille[lig][col] == 0 && indiceSegmentSurCase(&p->serpent, lig, col) == -1) {
+                if (i == choixCase) {
                     p->grille[lig][col] = tirerValeurTuileAleatoire();
                     return 1;
                 }
-                indexCourant++;
+                i++;
             }
         }
     }
