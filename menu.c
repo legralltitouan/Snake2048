@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <conio.h>
 #include "menu.h"
+<<<<<<< HEAD
 #include "structures.h"
 
 int menuPrincipal(void)
@@ -59,6 +60,13 @@ void affichermenu(int selection)
 
 
 
+=======
+
+#define TOUCHE_ENTREE 13
+#define TOUCHE_SPECIALE 224
+#define FLECHE_HAUT 72
+#define FLECHE_BAS 80
+>>>>>>> 447338af9ae5350dd351e1911cf8ee923c1cc00b
 
 void afficherRegles(void)
 {
