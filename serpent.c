@@ -31,3 +31,23 @@ int estCollisionBord(int ligne, int colonne, int taille)
     }
     return 0;
 }
+
+/*
+Verifie si la case (ligne, colonne) percute un segment du serpent
+*/
+int estCollisionCorps(const Serpent *s, int ligne, int colonne, int ignorerQueue)
+{
+    int limite = s->longueur;
+    int i;
+
+    if (ignorerQueue != 0 && s->longueur > 0) {
+        limite = s->longueur - 1;
+    }
+
+    for (i = 0; i < limite; i++) {
+        if (s->corps[i].ligne == ligne && s->corps[i].colonne == colonne) {
+            return 1;
+        }
+    }
+    return 0;
+}

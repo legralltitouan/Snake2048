@@ -1,0 +1,8 @@
+#define SERPENT_H
+#include "structures.h"
+
+void calculerProchainePosition(int lig, int col, int direction, int *nouvLig, int *nouvCol);
+int estCollisionBord(int ligne, int colonne, int taille);
+int estCollisionCorps(const Serpent *s, int ligne, int colonne, int ignorerQueue);
+
+#endif
