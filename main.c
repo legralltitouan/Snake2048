@@ -4,14 +4,23 @@
 
 int main(void)
 {
-    int choix;
+    int choix,taille;
     do
     {
         choix = menuPrincipal();
 
     if (choix == 0)
     {
-        printf("\nLancement du jeu... (a brancher)\n");
+        do
+        {
+
+
+        printf("\nChoisissez une taille de grille entre 5,7 et 10\n");
+        printf("\nTapez votre choix ici :\n");
+        scanf("%i",&taille);
+        }
+        while(taille!=5&&taille!=7&&taille!=10);
+        afficherGrille(taille);
         _getch();
 
     }

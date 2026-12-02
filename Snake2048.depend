@@ -3,7 +3,9 @@
 
 1794994658 source:d:\projet\snake2048\console.c
 
-1794994658 source:d:\projet\snake2048\grille.c
+1794997466 source:d:\projet\snake2048\grille.c
+	<stdlib.h>
+	"grille.h"
 
 1794994658 source:d:\projet\snake2048\jeu.c
 
@@ -11,16 +13,23 @@
 
 1794994658 source:d:\projet\snake2048\serpent.c
 
-1794996102 source:d:\projet\snake2048\menu.c
+1796205528 source:d:\projet\snake2048\menu.c
 	<stdio.h>
 	<stdlib.h>
 	<conio.h>
 	"menu.h"
+	"structures.h"
 
-1794995318 d:\projet\snake2048\menu.h
+1796202150 d:\projet\snake2048\menu.h
 
-1794996140 source:d:\projet\snake2048\main.c
+1796202442 source:d:\projet\snake2048\main.c
 	<stdio.h>
 	<conio.h>
 	"menu.h"
+
+1796133238 d:\projet\snake2048\grille.h
+	"structures.h"
+
+1796133214 d:\projet\snake2048\structures.h
+	<time.h>
 
