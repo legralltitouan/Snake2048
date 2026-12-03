@@ -1,14 +1,7 @@
 #include <time.h>
-#include "../affichage.h"
-#include "../console.h"
+#include "affichage.h"
+#include "console.h"
 
-/**
-Fonction   : creerPartieTest
-Auteur     : Etudiant BUT1
-Param      : p (structure Partie a remplir avec un exemple fixe)
-Traitement : Place des tuiles et un serpent connu sur une grille 5x5
-Retour     : Aucun
-*/
 static void creerPartieTest(Partie *p)
 {
     int lig, col;
@@ -40,13 +33,7 @@ static void creerPartieTest(Partie *p)
     p->grille[4][4] = 512;
 }
 
-/**
-Fonction   : main
-Auteur     : Etudiant BUT1
-Param      : Aucun
-Traitement : Affiche une partie de test pour verifier le plateau et le serpent
-Retour     : 0 apres la fermeture du test
-*/
+
 int main(void)
 {
     Partie partie = {0};
