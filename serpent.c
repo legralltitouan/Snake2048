@@ -77,3 +77,25 @@ int estDirectionValide(const Serpent *s, int nouvelleDirection)
     }
     return 1;
 }
+
+/*
+Ajoute un segment a la queue du serpent quand il mange une tuile
+(ligne, colonne) : position du nouveau segment sur la grille
+valeur : valeur de la tuile mangee
+Ne fait rien si le serpent a deja MAX_SEGMENTS segments
+*/
+void ajouterSegmentSerpent(Serpent *s, int ligne, int colonne, int valeur)
+{
+    /* Le tableau est plein : on ne peut plus ajouter de segment */
+    if (s->longueur >= MAX_SEGMENTS) {
+        return;
+    }
+
+    /* On remplit la premiere case libre, juste apres la queue */
+    s->corps[s->longueur].ligne = ligne;
+    s->corps[s->longueur].colonne = colonne;
+    s->corps[s->longueur].valeur = valeur;
+
+    /* Le serpent a maintenant un segment de plus */
+    s->longueur = s->longueur + 1;
+}
