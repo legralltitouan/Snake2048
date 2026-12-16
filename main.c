@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <conio.h>
 #include "menu.h"
+#include "grille.h"
+#include "affichage.h"
 
 int main(void)
 {
@@ -20,7 +22,10 @@ int main(void)
         scanf("%i",&taille);
         }
         while(taille!=5&&taille!=7&&taille!=10);
-        afficherGrille(taille);
+        Partie p = {0};
+        p.taille = taille;
+        genererTuilesInitiales(&p);
+        afficherGrille(taille,&p);
         _getch();
 
     }

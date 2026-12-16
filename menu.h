@@ -1,6 +1,7 @@
 #ifndef MENU_H
 #define MENU_H
-
+#include "structures.h"
+#include "structures.h"
 #define NB_BOUTONS 4
 
 typedef enum
@@ -14,5 +15,4 @@ typedef enum
 void affichermenu(int selection);
 void afficherRegles(void);
 int menuPrincipal(void);
-void afficherGrille(int);
 #endif

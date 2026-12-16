@@ -1,8 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include <conio.h>
 #include "menu.h"
-#include "structures.h"
+#include "grille.h"
+#include "affichage.h"
 
 int menuPrincipal(void)
 {
@@ -67,46 +69,4 @@ void afficherRegles(void)
     printf("-Le serpent ne doit pas sortir de la grille\n-Le serpent ne doit pas repasser sur son corp\n");
     printf("\nAppuie sur une touche pour revenir au menu...");
     _getch();
-}
-
-void afficherGrille(int taille)
-{
-    system("cls");
-    int i=0;
-    printf("=== SNAKE 2048 ===\n\n");
-    if(taille==10)
-            {
-                printf("________________________________________________________________________________\n");
-            }
-    if(taille==7)
-            {
-                printf("________________________________________________________\n");
-            }
-    if(taille==5)
-            {
-                printf("________________________________________\n");
-            }
-    for (i;i<taille*3;i++)
-    {
-        for (int j=0;j<taille;j++)
-        {
-            printf("|      |");
-        }
-        if (i % 3 == 2)
-        {
-            if(taille==10)
-            {
-                printf("\n________________________________________________________________________________");
-            }
-            if(taille==7)
-            {
-                printf("\n________________________________________________________");
-            }
-            if (taille==5)
-            {
-                printf("\n________________________________________");
-            }
-        }
-        printf("\n");
-    }
 }
