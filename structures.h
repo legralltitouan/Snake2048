@@ -1,3 +1,4 @@
+#ifndef STRUCTURES_H
 #define STRUCTURES_H
 
 #include <time.h>
@@ -12,10 +13,13 @@
 #define TRANCHE_MS        50
 #define FICHIER_SAUVEGARDE "sauvegarde.txt"
 
-#define DIR_HAUT          0
-#define DIR_BAS           1
+#define DIR_HAUT          72
+#define DIR_BAS           80
 #define DIR_GAUCHE        2
 #define DIR_DROITE        3
+#define TOUCHE_SPECIALE   224
+#define TOUCHE_ENTRER   13
+
 
 #define CMD_AUCUNE        0
 #define CMD_HAUT          1
