@@ -3,12 +3,11 @@
 #include "sauvegarde.h"
 
 /*
-verifie que v est une puissance de 2 (2, 4, 8...) jusqu'a 2048
+verifie que v est une puissance de 2 (2, 4, 8...) jusqua 2048
 */
 int sauvValeurValide(int v)
 {
     int puissance = 2;
-
     if (v < 2 || v > OBJECTIF_VICTOIRE) {
         return 0;
     }
@@ -26,7 +25,9 @@ int sauvVerifierSimples(const Partie *p)
     if (p->taille < TAILLE_MIN || p->taille > TAILLE_MAX) {
         return 0;
     }
-    if (p->serpent.direction < DIR_HAUT || p->serpent.direction > DIR_DROITE) {
+    if (p->serpent.direction != DIR_HAUT && p->serpent.direction != DIR_BAS &&
+        p->serpent.direction != DIR_GAUCHE &&
+        p->serpent.direction != DIR_DROITE) {
         return 0;
     }
     if (p->etat < ETAT_EN_COURS || p->etat > ETAT_RETOUR_MENU) {
@@ -79,11 +80,7 @@ int sauvVerifierSerpent(const Partie *p)
 }
 
 /*
-Fonction    : sauvVerifierGrille
-Auteur      : Yassine
-Param       : p - partie a verifier
-Traitement  : verifie que chaque case de la grille vaut 0 ou une valeur valide
-Retour      : 1 si la grille est correcte, 0 sinon
+verifie que chaque case de la grille vaut 0 ou une valeur valide
 */
 int sauvVerifierGrille(const Partie *p)
 {
