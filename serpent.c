@@ -99,3 +99,63 @@ void ajouterSegmentSerpent(Serpent *s, int ligne, int colonne, int valeur)
     /* Le serpent a maintenant un segment de plus */
     s->longueur = s->longueur + 1;
 }
+
+/*
+Fusionne les 2 derniers segments du serpent tant qu'ils ont la meme valeur
+(fusions en chaine : [4][2][2] -> [4][4] -> [8]).
+Le nouveau segment arrive toujours a la queue (ajouterSegmentSerpent),
+donc seule la queue peut fusionner avec sa voisine.
+Retourne les points gagnes (la somme des valeurs obtenues par fusion)
+*/
+int fusionnerSegmentsConsecutifs(Serpent *s)
+{
+    int points = 0;
+
+    /* Tant qu'il y a au moins 2 segments ET que les 2 derniers sont egaux */
+    while (s->longueur >= 2
+           && s->corps[s->longueur - 1].valeur == s->corps[s->longueur - 2].valeur) {
+        /* L'avant-dernier prend la valeur doublee */
+        s->corps[s->longueur - 2].valeur = s->corps[s->longueur - 2].valeur * 2;
+        points = points + s->corps[s->longueur - 2].valeur;
+
+        /* La queue disparait : le segment fusionne devient la nouvelle queue */
+        s->longueur = s->longueur - 1;
+    }
+    return points;
+}
+
+/*
+Met a jour p->valeurMax : la plus grande valeur parmi les segments du serpent
+(le plus gros bloc que possede le joueur, a ne pas confondre avec le score)
+*/
+void mettreAJourValeurMax(Partie *p)
+{
+    int i;
+    int max = 0;   /* le record : au depart 0, le premier segment le battra forcement */
+
+    /* On regarde chaque segment, de la tete a la queue */
+    for (i = 0; i < p->serpent.longueur; i++) {
+        /* Si ce segment bat le record, il devient le nouveau record */
+        if (p->serpent.corps[i].valeur > max) {
+            max = p->serpent.corps[i].valeur;
+        }
+    }
+
+    /* On range le record dans la partie */
+    p->valeurMax = max;
+}
+/*
+Place le serpent au debut d'une partie : une seule tete de valeur 2
+au milieu de la grille, qui part vers la droite
+*/
+void initialiserSerpent(Serpent *s, int taille)
+{
+    /* La tete (case 0) au milieu de la grille */
+    s->corps[0].ligne = taille / 2;
+    s->corps[0].colonne = taille / 2;
+    s->corps[0].valeur = 2;
+
+    /* Au depart, le serpent n'a que sa tete : 1 segment */
+    s->longueur = 1;
+    s->direction = DIR_DROITE;
+}
