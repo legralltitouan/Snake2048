@@ -4,8 +4,7 @@
 #include "grille.h"
 #include "affichage.h"
 
-int main()
+int main(void)
 {
-    start();
-    return 0;
+    return start();
 }
