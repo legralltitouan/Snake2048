@@ -23,21 +23,15 @@ void initialiserNouvellePartie(Partie *p, int taille)
 
     viderGrille(p);
     initialiserSerpent(&p->serpent, taille);
-    p->serpent.corps[0].ligne = 1 + rand() % (taille - 2);
-    p->serpent.corps[0].colonne = 1 + rand() % (taille - 2);
-    p->serpent.direction = rand() % 4;
     genererTuilesInitiales(p);
 }
 
-/* Verifie si le serpent a obtenu une valeur de 2048. */
+/*
+Compare la valeur maximale obtenue avec l'objectif 2048
+*/
 int verifierVictoire(const Partie *p)
 {
-    int i;
-
-    for (i = 0; i < p->serpent.longueur; i++) {
-        if (p->serpent.corps[i].valeur >= OBJECTIF_VICTOIRE) return 1;
-    }
-    return 0;
+    return p->valeurMax >= OBJECTIF_VICTOIRE;
 }
 
 /* Deplace le serpent et met a jour les tuiles, les fusions et le score. */
