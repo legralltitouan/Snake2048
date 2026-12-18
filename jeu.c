@@ -11,6 +11,7 @@
 /*
 Initialise les informations, la grille, le serpent et les tuiles
 */
+
 void initialiserNouvellePartie(Partie *p, int taille)
 {
     if (taille < TAILLE_MIN || taille > TAILLE_MAX) taille = TAILLE_DEFAUT;
