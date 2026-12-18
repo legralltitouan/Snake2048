@@ -3,7 +3,7 @@
 #include "structures.h"
 
 /*
-Calcule les coordonnees de la case suivante selon la direction (la touche préssée) donnee
+Calcule les coordonnees de la case suivante selon la direction (la touche prÃ©ssÃ©e) donnee
 */
 void calculerProchainePosition(int lig, int col, int direction, int *nouvLig, int *nouvCol)
 {
@@ -128,21 +128,4 @@ void initialiserSerpent(Serpent *s, int taille)
     s->corps[0].valeur = 2;
     s->longueur = 1;
     s->direction = DIR_DROITE;
-}
-
-/* Verifie si une direction libre reste autour de la tete. */
-int aucunDeplacementPossible(const Partie *p)
-{
-    int direction, ligne, colonne, ignorerQueue;
-
-    for (direction = DIR_HAUT; direction <= DIR_DROITE; direction++) {
-        if (!estDirectionValide(&p->serpent, direction)) continue;
-        calculerProchainePosition(p->serpent.corps[0].ligne,
-                                  p->serpent.corps[0].colonne,
-                                  direction, &ligne, &colonne);
-        if (estCollisionBord(ligne, colonne, p->taille)) continue;
-        ignorerQueue = p->grille[ligne][colonne] == 0;
-        if (!estCollisionCorps(&p->serpent, ligne, colonne, ignorerQueue)) return 0;
-    }
-    return 1;
 }
