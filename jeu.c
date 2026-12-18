@@ -79,7 +79,6 @@ void deplacerSerpentUnPas(Partie *p)
 
     genererTuileApresDeplacement(p);
     if (verifierVictoire(p)) p->etat = ETAT_VICTOIRE;
-    else if (aucunDeplacementPossible(p)) p->etat = ETAT_DEFAITE_BLOQUE;
 }
 
 /* Attend un pas de jeu et traite les commandes clavier saisies. */
