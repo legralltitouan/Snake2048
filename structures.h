@@ -13,12 +13,16 @@
 #define TRANCHE_MS        50
 #define FICHIER_SAUVEGARDE "sauvegarde.txt"
 
-#define DIR_HAUT          72
-#define DIR_BAS           80
+#define DIR_HAUT          0
+#define DIR_BAS           1
 #define DIR_GAUCHE        2
 #define DIR_DROITE        3
-#define TOUCHE_SPECIALE   224
-#define TOUCHE_ENTRER   13
+#define TOUCHE_FLECHE_HAUT   72
+#define TOUCHE_FLECHE_BAS    80
+#define TOUCHE_FLECHE_GAUCHE 75
+#define TOUCHE_FLECHE_DROITE 77
+#define TOUCHE_SPECIALE      224
+#define TOUCHE_ENTRER        13
 
 
 #define CMD_AUCUNE        0
@@ -34,7 +38,6 @@
 #define ETAT_VICTOIRE       1
 #define ETAT_DEFAITE_BORD   2
 #define ETAT_DEFAITE_CORPS  3
-#define ETAT_DEFAITE_BLOQUE 4
 #define ETAT_RETOUR_MENU    5
 
 typedef struct {

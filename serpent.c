@@ -3,7 +3,7 @@
 #include "structures.h"
 
 /*
-Calcule les coordonnees de la case suivante selon la direction (la touche préssée) donnee
+Calcule les coordonnees de la case suivante selon la direction (la touche prÃ©ssÃ©e) donnee
 */
 void calculerProchainePosition(int lig, int col, int direction, int *nouvLig, int *nouvCol)
 {
@@ -62,6 +62,10 @@ int estDirectionValide(const Serpent *s, int nouvelleDirection)
     int lig;
     int col;
 
+    if (nouvelleDirection < DIR_HAUT || nouvelleDirection > DIR_DROITE) {
+        return 0;
+    }
+
     /* Un serpent d'un seul segment n'a pas de cou : tout est permis */
     if (s->longueur < 2) {
         return 1;
@@ -76,4 +80,52 @@ int estDirectionValide(const Serpent *s, int nouvelleDirection)
         return 0;
     }
     return 1;
+}
+
+
+/* Ajoute un segment a la fin du serpent. */
+void ajouterSegmentSerpent(Serpent *s, int ligne, int colonne, int valeur)
+{
+    if (s->longueur >= MAX_SEGMENTS) return;
+    s->corps[s->longueur].ligne = ligne;
+    s->corps[s->longueur].colonne = colonne;
+    s->corps[s->longueur].valeur = valeur;
+    s->longueur++;
+}
+
+/* Fusionne les valeurs egales a la queue et retourne les points gagnes. */
+int fusionnerSegmentsConsecutifs(Serpent *s)
+{
+    int points = 0;
+    int queue;
+
+    while (s->longueur >= 2) {
+        queue = s->longueur - 1;
+        if (s->corps[queue].valeur != s->corps[queue - 1].valeur) break;
+        s->corps[queue - 1].valeur *= 2;
+        points += s->corps[queue - 1].valeur;
+        s->longueur--;
+    }
+    return points;
+}
+
+/* Met a jour la plus grande valeur presente dans le serpent. */
+void mettreAJourValeurMax(Partie *p)
+{
+    int i;
+    for (i = 0; i < p->serpent.longueur; i++) {
+        if (p->serpent.corps[i].valeur > p->valeurMax) {
+            p->valeurMax = p->serpent.corps[i].valeur;
+        }
+    }
+}
+
+/* Place la tete au milieu de la grille et demarre vers la droite. */
+void initialiserSerpent(Serpent *s, int taille)
+{
+    s->corps[0].ligne = taille / 2;
+    s->corps[0].colonne = taille / 2;
+    s->corps[0].valeur = 2;
+    s->longueur = 1;
+    s->direction = DIR_DROITE;
 }
