@@ -3,6 +3,7 @@
 #include <conio.h>
 #include "menu.h"
 #include "structures.h"
+#include "console.h"
 
 int menuPrincipal(void)
 {
@@ -16,11 +17,11 @@ int menuPrincipal(void)
         {
             touche=_getch();
 
-            if(touche==DIR_HAUT)
+            if(touche==TOUCHE_FLECHE_HAUT)
             {
                 selection=(selection+NB_BOUTONS -1) % NB_BOUTONS;
             }
-            else if (touche==DIR_BAS)
+            else if (touche==TOUCHE_FLECHE_BAS)
             {
                 selection = (selection + 1) % NB_BOUTONS;
             }
@@ -42,7 +43,7 @@ void affichermenu(int selection)
         "Quitter"
     };
     int i;
-    system("cls");
+    effacerConsole();
     printf("=====================\n");
     printf("    SNAKE 2048\n");
     printf("=====================\n\n");
@@ -62,51 +63,9 @@ void affichermenu(int selection)
 
 void afficherRegles(void)
 {
-    system("cls");
+    effacerConsole();
     printf("=== REGLES ===\n\n");
     printf("-Le serpent ne doit pas sortir de la grille\n-Le serpent ne doit pas repasser sur son corp\n");
     printf("\nAppuie sur une touche pour revenir au menu...");
     _getch();
-}
-
-void afficherGrille(int taille)
-{
-    system("cls");
-    int i=0;
-    printf("=== SNAKE 2048 ===\n\n");
-    if(taille==10)
-            {
-                printf("________________________________________________________________________________\n");
-            }
-    if(taille==7)
-            {
-                printf("________________________________________________________\n");
-            }
-    if(taille==5)
-            {
-                printf("________________________________________\n");
-            }
-    for (i;i<taille*3;i++)
-    {
-        for (int j=0;j<taille;j++)
-        {
-            printf("|      |");
-        }
-        if (i % 3 == 2)
-        {
-            if(taille==10)
-            {
-                printf("\n________________________________________________________________________________");
-            }
-            if(taille==7)
-            {
-                printf("\n________________________________________________________");
-            }
-            if (taille==5)
-            {
-                printf("\n________________________________________");
-            }
-        }
-        printf("\n");
-    }
 }
