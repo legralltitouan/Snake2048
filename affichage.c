@@ -1,6 +1,5 @@
 #include <conio.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <time.h>
 #include "affichage.h"
 #include "grille.h"
@@ -10,7 +9,10 @@
 static void afficherLigneSeparation(int taille)
 {
     int colonne;
-    for (colonne = 0; colonne < taille; colonne++) printf("+------");
+
+    for (colonne = 0; colonne < taille; colonne++) {
+        printf("+------");
+    }
     printf("+\n");
 }
 
@@ -19,10 +21,15 @@ static void afficherCase(const Partie *p, int ligne, int colonne)
 {
     int segment = indiceSegmentSurCase(&p->serpent, ligne, colonne);
 
-    if (segment == 0) printf("<%4d>", p->serpent.corps[segment].valeur);
-    else if (segment > 0) printf("[%4d]", p->serpent.corps[segment].valeur);
-    else if (p->grille[ligne][colonne] > 0) printf(" %4d ", p->grille[ligne][colonne]);
-    else printf("      ");
+    if (segment == 0) {
+        printf("<%4d>", p->serpent.corps[segment].valeur);
+    } else if (segment > 0) {
+        printf("[%4d]", p->serpent.corps[segment].valeur);
+    } else if (p->grille[ligne][colonne] > 0) {
+        printf(" %4d ", p->grille[ligne][colonne]);
+    } else {
+        printf("      ");
+    }
 }
 
 /* Affiche la grille, le score, la valeur maximale et le temps. */
