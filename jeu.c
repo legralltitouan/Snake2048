@@ -23,9 +23,6 @@ void initialiserNouvellePartie(Partie *p, int taille)
 
     viderGrille(p);
     initialiserSerpent(&p->serpent, taille);
-    p->serpent.corps[0].ligne = 1 + rand() % (taille - 2);
-    p->serpent.corps[0].colonne = 1 + rand() % (taille - 2);
-    p->serpent.direction = rand() % 4;
     genererTuilesInitiales(p);
 }
 
