@@ -15,7 +15,6 @@ static void afficherLigneSeparation(int taille)
 void afficherSerpent(const Partie *p,int i,int j)
 {
     int ids = indiceSegmentSurCase(&p->serpent, i, j);
-    printf(" %4d |", &p->serpent.corps[ids].valeur);
     if (ids==0)
     {
         printf("<%4d>|", p->serpent.corps[ids].valeur);
@@ -48,7 +47,7 @@ void afficherFin(const Partie *p)
         printf("| |/ /| |___| |  | | | |_| |_  | | | |___\n");
         printf("|___/ \____/\_|  \_| |_/\___/  \_/ \____/ \n");
         printf("\nScore : %d | Max : %d | Temps(s) : %d\n", p->score, p->valeurMax,p->secondesCumulees);
-        printf("Tu vas ou comme ca ?")
+        printf("Tu vas ou comme ca ?");
     }
     if(p->etat==ETAT_DEFAITE_CORPS)
     {
@@ -59,7 +58,7 @@ void afficherFin(const Partie *p)
         printf("| |/ /| |___| |  | | | |_| |_  | | | |___\n");
         printf("|___/ \____/\_|  \_| |_/\___/  \_/ \____/ \n");
         printf("\nScore : %d | Max : %d | Temps(s) : %d\n", p->score, p->valeurMax,p->secondesCumulees);
-        printf("Ton corps n'est pas comestible !")
+        printf("Ton corps n'est pas comestible !");
     }
 }
 

@@ -6,9 +6,6 @@
 
 int main(void)
 {
-<<<<<<< HEAD
-=======
     srand((unsigned int)time(NULL));
->>>>>>> origin/main
     return start();
 }

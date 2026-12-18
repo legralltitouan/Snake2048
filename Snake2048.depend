@@ -1,29 +1,50 @@
 # depslib dependency file v1.0
-1797582366 source:d:\projet\snake2048\affichage.c
+1797590100 source:d:\projet\snake2048\affichage.c
 	<stdio.h>
 	<stdlib.h>
 	"affichage.h"
 	"grille.h"
 
-1794994658 source:d:\projet\snake2048\console.c
+1797589414 source:d:\projet\snake2048\console.c
+	<stdlib.h>
+	"console.h"
 
 1797410908 source:d:\projet\snake2048\grille.c
 	<stdlib.h>
 	"grille.h"
 
-1797580970 source:d:\projet\snake2048\jeu.c
+1797589414 source:d:\projet\snake2048\jeu.c
+	<stdio.h>
+	<string.h>
+	<time.h>
+	"jeu.h"
+	"grille.h"
+	"serpent.h"
+	"affichage.h"
+	"sauvegarde.h"
+	"console.h"
+	<conio.h>
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	<windows.h>
+	"jeu.h"
+	"grille.h"
+	"serpent.h"
+	"affichage.h"
+	"sauvegarde.h"
 
 1797410908 source:d:\projet\snake2048\sauvegarde.c
 	<stdio.h>
 	<time.h>
 	"sauvegarde.h"
 
-1797410908 source:d:\projet\snake2048\serpent.c
+1797589414 source:d:\projet\snake2048\serpent.c
 	<stdlib.h>
 	"serpent.h"
 	"structures.h"
 
-1797579590 source:d:\projet\snake2048\menu.c
+1797590100 source:d:\projet\snake2048\menu.c
 	<stdio.h>
 	<stdlib.h>
 	<time.h>
@@ -31,14 +52,17 @@
 	"menu.h"
 	"grille.h"
 	"affichage.h"
-
-1797581114 d:\projet\snake2048\menu.h
 	"structures.h"
+	"console.h"
+	"jeu.h"
+	"sauvegarde.h"
+
+1797590100 d:\projet\snake2048\menu.h
 	"structures.h"
 
-1797588200 source:d:\projet\snake2048\main.c
-	<stdio.h>
-	<conio.h>
+1797589518 source:d:\projet\snake2048\main.c
+	<stdlib.h>
+	<time.h>
 	"menu.h"
 	"grille.h"
 	"affichage.h"
@@ -46,20 +70,20 @@
 1797410908 d:\projet\snake2048\grille.h
 	"structures.h"
 
-1797410908 d:\projet\snake2048\structures.h
+1797589414 d:\projet\snake2048\structures.h
 	<time.h>
 
 1797581136 d:\projet\snake2048\sauvegarde.h
 	"structures.h"
 
-1797410908 d:\projet\snake2048\serpent.h
+1797589414 d:\projet\snake2048\serpent.h
 	"structures.h"
 
-1797588200 d:\projet\snake2048\affichage.h
+1797589416 d:\projet\snake2048\affichage.h
 	"structures.h"
 
-1797410908 d:\projet\snake2048\jeu.h
+1797590216 d:\projet\snake2048\jeu.h
 	"structures.h"
 
-1794994658 d:\projet\snake2048\console.h
+1797589414 d:\projet\snake2048\console.h
 
