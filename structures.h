@@ -38,7 +38,6 @@
 #define ETAT_VICTOIRE       1
 #define ETAT_DEFAITE_BORD   2
 #define ETAT_DEFAITE_CORPS  3
-#define ETAT_DEFAITE_BLOQUE 4
 #define ETAT_RETOUR_MENU    5
 
 typedef struct {
