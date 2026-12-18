@@ -3,7 +3,7 @@
 #include "structures.h"
 
 /*
-Calcule les coordonnees de la case suivante selon la direction (la touche préssée) donnee
+Calcule les coordonnees de la case suivante selon la direction (la touche prÃ©ssÃ©e) donnee
 */
 void calculerProchainePosition(int lig, int col, int direction, int *nouvLig, int *nouvCol)
 {
@@ -83,49 +83,85 @@ int estDirectionValide(const Serpent *s, int nouvelleDirection)
 }
 
 
-/* Ajoute un segment a la fin du serpent. */
+/*
+Ajoute un segment a la queue du serpent quand il mange une tuile
+(ligne, colonne) : position du nouveau segment sur la grille
+valeur : valeur de la tuile mangee
+Ne fait rien si le serpent a deja MAX_SEGMENTS segments
+*/
 void ajouterSegmentSerpent(Serpent *s, int ligne, int colonne, int valeur)
 {
-    if (s->longueur >= MAX_SEGMENTS) return;
+    /* Le tableau est plein : on ne peut plus ajouter de segment */
+    if (s->longueur >= MAX_SEGMENTS) {
+        return;
+    }
+
+    /* On remplit la premiere case libre, juste apres la queue */
     s->corps[s->longueur].ligne = ligne;
     s->corps[s->longueur].colonne = colonne;
     s->corps[s->longueur].valeur = valeur;
-    s->longueur++;
+
+    /* Le serpent a maintenant un segment de plus */
+    s->longueur = s->longueur + 1;
 }
 
-/* Fusionne les valeurs egales a la queue et retourne les points gagnes. */
+/*
+Fusionne les 2 derniers segments du serpent tant qu'ils ont la meme valeur
+(fusions en chaine : [4][2][2] -> [4][4] -> [8]).
+Le nouveau segment arrive toujours a la queue (ajouterSegmentSerpent),
+donc seule la queue peut fusionner avec sa voisine.
+Retourne les points gagnes (la somme des valeurs obtenues par fusion)
+*/
 int fusionnerSegmentsConsecutifs(Serpent *s)
 {
     int points = 0;
-    int queue;
 
-    while (s->longueur >= 2) {
-        queue = s->longueur - 1;
-        if (s->corps[queue].valeur != s->corps[queue - 1].valeur) break;
-        s->corps[queue - 1].valeur *= 2;
-        points += s->corps[queue - 1].valeur;
-        s->longueur--;
+    /* Tant qu'il y a au moins 2 segments ET que les 2 derniers sont egaux */
+    while (s->longueur >= 2
+           && s->corps[s->longueur - 1].valeur == s->corps[s->longueur - 2].valeur) {
+        /* L'avant-dernier prend la valeur doublee */
+        s->corps[s->longueur - 2].valeur = s->corps[s->longueur - 2].valeur * 2;
+        points = points + s->corps[s->longueur - 2].valeur;
+
+        /* La queue disparait : le segment fusionne devient la nouvelle queue */
+        s->longueur = s->longueur - 1;
     }
     return points;
 }
 
-/* Met a jour la plus grande valeur presente dans le serpent. */
+/*
+Met a jour p->valeurMax : la plus grande valeur parmi les segments du serpent
+(le plus gros bloc que possede le joueur, a ne pas confondre avec le score)
+*/
 void mettreAJourValeurMax(Partie *p)
 {
     int i;
+    int max = 0;   /* le record : au depart 0, le premier segment le battra forcement */
+
+    /* On regarde chaque segment, de la tete a la queue */
     for (i = 0; i < p->serpent.longueur; i++) {
-        if (p->serpent.corps[i].valeur > p->valeurMax) {
-            p->valeurMax = p->serpent.corps[i].valeur;
+        /* Si ce segment bat le record, il devient le nouveau record */
+        if (p->serpent.corps[i].valeur > max) {
+            max = p->serpent.corps[i].valeur;
         }
     }
+
+    /* On range le record dans la partie */
+    p->valeurMax = max;
 }
 
-/* Place la tete au milieu de la grille et demarre vers la droite. */
+/*
+Place le serpent au debut d'une partie : une seule tete de valeur 2
+au milieu de la grille, qui part vers la droite
+*/
 void initialiserSerpent(Serpent *s, int taille)
 {
+    /* La tete (case 0) au milieu de la grille */
     s->corps[0].ligne = taille / 2;
     s->corps[0].colonne = taille / 2;
     s->corps[0].valeur = 2;
+
+    /* Au depart, le serpent n'a que sa tete : 1 segment */
     s->longueur = 1;
     s->direction = DIR_DROITE;
 }
