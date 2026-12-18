@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "affichage.h"
+#include "grille.h"
 
 static void afficherLigneSeparation(int taille)
 {
@@ -9,6 +10,20 @@ static void afficherLigneSeparation(int taille)
         printf("+------");
     }
     printf("+\n");
+}
+
+void afficherSerpent(const Partie *p,int i,int j)
+{
+    int ids = indiceSegmentSurCase(&p->serpent, i, j);
+    printf(" %4d |", &p->serpent.corps[ids].valeur);
+    if (ids==0)
+    {
+        printf(" <=> |");
+    }
+    else if (ids>=0)
+    {
+        printf("[%4d]|", p->serpent.corps[ids].valeur);
+    }
 }
 
 void afficherGrille(int taille, const Partie *p)
@@ -28,9 +43,13 @@ void afficherGrille(int taille, const Partie *p)
         printf("|");
         for (int j = 0; j < taille; j++)
         {
-            if (p->grille[i][j] == 0)
+            if (p->grille[i][j] == 0 && indiceSegmentSurCase(&p->serpent,i,j)==-1)
             {
                 printf("      |");
+            }
+            else if (p->grille[i][j] == 0)
+            {
+                afficherSerpent(p,i,j);
             }
             else
             {

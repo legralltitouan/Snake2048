@@ -15,4 +15,5 @@ typedef enum
 void affichermenu(int selection);
 void afficherRegles(void);
 int menuPrincipal(void);
+int start(void);
 #endif
